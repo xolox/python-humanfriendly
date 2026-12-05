@@ -1,7 +1,7 @@
 # Human friendly input/output in Python.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: March 6, 2020
+# Last Change: December 5, 2026
 # URL: https://humanfriendly.readthedocs.io
 
 """
@@ -31,13 +31,8 @@ import tempfile
 import time
 import unittest
 
-try:
-    from shlex import quote  # Python 3
-except ImportError:
-    from pipes import quote  # Python 2 (removed in 3.13)
-
 # Modules included in our package.
-from humanfriendly.compat import StringIO
+from humanfriendly.compat import StringIO, quote
 from humanfriendly.text import random_string
 
 # Initialize a logger for this module.

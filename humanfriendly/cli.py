@@ -1,7 +1,7 @@
 # Human friendly input/output in Python.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: March 1, 2020
+# Last Change: December 5, 2026
 # URL: https://humanfriendly.readthedocs.io
 
 """
@@ -82,11 +82,6 @@ import getopt
 import subprocess
 import sys
 
-try:
-    from shlex import quote  # Python 3
-except ImportError:
-    from pipes import quote  # Python 2 (removed in 3.13)
-
 # Modules included in our package.
 from humanfriendly import (
     Timer,
@@ -97,6 +92,7 @@ from humanfriendly import (
     parse_length,
     parse_size,
 )
+from humanfriendly.compat import quote
 from humanfriendly.tables import format_pretty_table, format_smart_table
 from humanfriendly.terminal import (
     ANSI_COLOR_CODES,

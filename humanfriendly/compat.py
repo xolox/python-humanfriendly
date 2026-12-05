@@ -1,7 +1,7 @@
 # Human friendly input/output in Python.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: September 17, 2021
+# Last Change: December 5, 2026
 # URL: https://humanfriendly.readthedocs.io
 
 """
@@ -40,6 +40,13 @@ code that is compatible with Python 2 and Python 3.
    Alias for :func:`python3:time.monotonic()` (in Python 3.3 and higher) or
    `monotonic.monotonic()` (a `conditional dependency
    <https://pypi.org/project/monotonic/>`_ on older Python versions).
+
+.. data:: quote
+
+   Alias for :func:`shlex.quote()` on newer Python versions and
+   :func:`pipes.quote()` on older Python versions (the :mod:`pipes`
+   module was removed in Python 3.13 but available before then).
+
 """
 
 __all__ = (
@@ -54,6 +61,7 @@ __all__ = (
     'name2codepoint',
     'on_macos',
     'on_windows',
+    'quote',
     'unichr',
     'unicode',
     'which',
@@ -73,6 +81,7 @@ try:
     from HTMLParser import HTMLParser
     from StringIO import StringIO
     from htmlentitydefs import name2codepoint
+    from pipes import quote
 except (ImportError, NameError):
     # Python 3.
     unicode = str
@@ -83,6 +92,7 @@ except (ImportError, NameError):
     from html.parser import HTMLParser
     from io import StringIO
     from html.entities import name2codepoint
+    from shlex import quote
 
 try:
     # Python 3.3 and higher.
