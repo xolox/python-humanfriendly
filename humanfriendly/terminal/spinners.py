@@ -1,7 +1,7 @@
 # Human friendly input/output in Python.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: March 1, 2020
+# Last Change: March 15, 2026
 # URL: https://humanfriendly.readthedocs.io
 
 """
@@ -291,6 +291,7 @@ class AutomaticSpinner(object):
     def __enter__(self):
         """Enable the use of automatic spinners as context managers."""
         self.subprocess.start()
+        return self
 
     def __exit__(self, exc_type=None, exc_value=None, traceback=None):
         """Enable the use of automatic spinners as context managers."""
