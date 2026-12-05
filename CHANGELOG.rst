@@ -11,6 +11,32 @@ Changelog`_. This project adheres to `semantic versioning`_.
 .. _Keep a Changelog: http://keepachangelog.com/
 .. _semantic versioning: http://semver.org/
 
+`Release 10.1`_ (2026-12-05)
+----------------------------
+
+**Python 3.13 compatibility:** Bug fix release to replace :func:`pipes.quote()`
+with :func:`shlex.quote()` based on a conditional import:
+
+- The :func:`shlex.quote()` functionality is available starting from Python 3.3.
+- The :func:`pipes.quote()` functionality was never documented, and has been
+  removed in Python 3.13.
+
+This is based on a merge of pull request `#75`_ which fixes issue `#73`_ but
+with some adjustments by me to deduplicate and move the importing of
+``quote()`` to the :mod:`humanfriendly.compat` module, from where it can be
+imported by other modules that need this (both in the :pypi:`humanfriendly`
+package but also in other packages like my :pypi:`executor` package will I will
+soon update to incorporate this same fix).
+
+I also sneaked in one other very small change: The ``__enter__()`` method of
+the :class:`.AutomaticSpinner` class now returns ``self`` which improves the
+programmer friendliness during usage of :class:`.AutomaticSpinner` as a context
+manager (which isn't mandatory but matches the suggested an intended usage).
+
+.. _Release 10.1: https://github.com/xolox/python-humanfriendly/compare/10.0...10.1
+.. _#73: https://github.com/xolox/python-humanfriendly/issues/73
+.. _#75: https://github.com/xolox/python-humanfriendly/pull/75
+
 `Release 10.0`_ (2021-09-17)
 ----------------------------
 
