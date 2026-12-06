@@ -455,6 +455,11 @@ class HumanFriendlyTestCase(TestCase):
         then = now - datetime.timedelta(hours=23)
         assert '23 hours' == format_timespan(now - then)
 
+    def test_zero_detailed_timespan(self):
+        """Keep a visible zero duration when detailed formatting is enabled."""
+        for value in (0, 0.0, datetime.timedelta(0)):
+            assert '0 seconds' == format_timespan(value, detailed=True)
+
     def test_parse_timespan(self):
         """Test :func:`humanfriendly.parse_timespan()`."""
         self.assertEqual(0, parse_timespan('0'))

@@ -429,6 +429,8 @@ def format_timespan(num_seconds, detailed=False, max_units=3):
     '1 year, 2 days and 3 hours'
     """
     num_seconds = coerce_seconds(num_seconds)
+    if num_seconds == 0:
+        return '0 seconds'
     if num_seconds < 60 and not detailed:
         # Fast path.
         return pluralize(round_number(num_seconds), 'second')
