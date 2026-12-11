@@ -113,6 +113,7 @@ from humanfriendly.text import (
     generate_slug,
     pluralize,
     random_string,
+    tokenize,
     trim_empty_lines,
 )
 from humanfriendly.usage import (
@@ -362,6 +363,14 @@ class HumanFriendlyTestCase(TestCase):
         assert dedent('''
             Dedented, {op} text
         ''', op='formatted') == 'Dedented, formatted text\n'
+
+    def test_tokenize_unicode_digits(self):
+        """Preserve non-decimal Unicode digits as text."""
+        self.assertEqual(tokenize(u'\u00b2'), [u'\u00b2'])
+        self.assertEqual(tokenize(u'm\u00b2'), [u'm\u00b2'])
+        self.assertEqual(tokenize(u'\u0661\u0662'), [12])
+        self.assertEqual(tokenize('42MB'), [42, 'MB'])
+        self.assertEqual(tokenize('42.5MB'), [42.5, 'MB'])
 
     def test_pluralization(self):
         """Test :func:`humanfriendly.text.pluralize()`."""
