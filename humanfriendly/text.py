@@ -392,7 +392,7 @@ def split_paragraphs(text):
     :returns: A list of strings.
     """
     paragraphs = []
-    for chunk in text.split('\n\n'):
+    for chunk in re.split(r'\r?\n\r?\n', text):
         chunk = trim_empty_lines(chunk)
         if chunk and not chunk.isspace():
             paragraphs.append(chunk)
