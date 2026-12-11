@@ -744,6 +744,17 @@ class HumanFriendlyTestCase(TestCase):
         self.assertEqual(split('foo, bar, baz'), ['foo', 'bar', 'baz'])
         self.assertEqual(split('foo,bar,baz'), ['foo', 'bar', 'baz'])
 
+    def test_split_paragraphs_with_crlf(self):
+        """Split on blank LF or CRLF lines without changing paragraph contents."""
+        from humanfriendly.text import split_paragraphs
+        self.assertEqual(split_paragraphs('a\n\nb'), ['a', 'b'])
+        self.assertEqual(split_paragraphs('a\r\n\r\nb'), ['a', 'b'])
+        self.assertEqual(split_paragraphs('a\r\n\nb'), ['a', 'b'])
+        self.assertEqual(
+            split_paragraphs('a\r\nb\r\n\r\nc\r\nd'),
+            ['a\r\nb', 'c\r\nd'],
+        )
+
     def test_timer(self):
         """Test :func:`humanfriendly.Timer`."""
         for seconds, text in ((1, '1 second'),
