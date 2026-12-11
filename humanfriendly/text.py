@@ -427,7 +427,7 @@ def tokenize(text):
         token = token.strip()
         if re.match(r'\d+\.\d+', token):
             tokenized_input.append(float(token))
-        elif token.isdigit():
+        elif re.match(r'\d+\Z', token, re.UNICODE):
             tokenized_input.append(int(token))
         elif token:
             tokenized_input.append(token)
