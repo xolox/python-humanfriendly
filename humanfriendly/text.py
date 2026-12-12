@@ -25,6 +25,7 @@ import random
 import re
 import string
 import textwrap
+from decimal import Decimal
 
 # Public identifiers that require documentation.
 __all__ = (
@@ -325,7 +326,8 @@ def pluralize_raw(count, singular, plural=None):
     """
     if not plural:
         plural = singular + 's'
-    return singular if float(count) == 1.0 else plural
+    value = count if isinstance(count, Decimal) and count.is_finite() else float(count)
+    return singular if value == 1 else plural
 
 
 def random_string(length=(25, 100), characters=string.ascii_letters):
