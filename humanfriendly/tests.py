@@ -21,6 +21,7 @@ import time
 import types
 import unittest
 import warnings
+from decimal import Decimal
 
 # Modules included in our package.
 from humanfriendly import (
@@ -112,6 +113,7 @@ from humanfriendly.text import (
     dedent,
     generate_slug,
     pluralize,
+    pluralize_raw,
     random_string,
     trim_empty_lines,
 )
@@ -362,6 +364,15 @@ class HumanFriendlyTestCase(TestCase):
         assert dedent('''
             Dedented, {op} text
         ''', op='formatted') == 'Dedented, formatted text\n'
+
+    def test_decimal_pluralization(self):
+        """Select the singular only for a Decimal count equal to one."""
+        assert pluralize_raw(Decimal('1.0'), 'box', 'boxes') == 'box'
+        assert pluralize_raw(Decimal('1.00000000000000001'), 'box', 'boxes') == 'boxes'
+        assert pluralize_raw(Decimal('0.99999999999999999'), 'item') == 'items'
+        assert pluralize_raw(Decimal('Infinity'), 'item') == 'items'
+        assert pluralize_raw(Decimal('NaN'), 'item') == 'items'
+        assert pluralize_raw('1', 'item') == 'item'
 
     def test_pluralization(self):
         """Test :func:`humanfriendly.text.pluralize()`."""
