@@ -590,6 +590,10 @@ class HumanFriendlyTestCase(TestCase):
         friendly_path = os.path.join('~', '.vimrc')
         absolute_path = os.path.join(os.environ['HOME'], '.vimrc')
         self.assertEqual(friendly_path, format_path(absolute_path))
+        # The home directory itself, and a sibling that only shares its prefix.
+        with PatchedItem(os.environ, 'HOME', '/home/user'):
+            self.assertEqual('~', format_path('/home/user'))
+            self.assertEqual('/home/username/file', format_path('/home/username/file'))
 
     def test_parse_path(self):
         """Test :func:`humanfriendly.parse_path()`."""
