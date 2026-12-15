@@ -421,13 +421,15 @@ def tokenize(text):
     [42.5, 'MB']
     >>> tokenize('42.5 MB')
     [42.5, 'MB']
+    >>> tokenize('-42 MB')
+    [-42, 'MB']
     """
     tokenized_input = []
-    for token in re.split(r'(\d+(?:\.\d+)?)', text):
+    for token in re.split(r'([+-]?\d+(?:\.\d+)?)', text):
         token = token.strip()
-        if re.match(r'\d+\.\d+', token):
+        if re.match(r'[+-]?\d+\.\d+', token):
             tokenized_input.append(float(token))
-        elif token.isdigit():
+        elif re.match(r'[+-]?\d+$', token):
             tokenized_input.append(int(token))
         elif token:
             tokenized_input.append(token)

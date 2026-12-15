@@ -186,10 +186,10 @@ def format_size(num_bytes, keep_width=False, binary=False):
     '4 GB'
     """
     for unit in reversed(disk_size_units):
-        if num_bytes >= unit.binary.divider and binary:
+        if abs(num_bytes) >= unit.binary.divider and binary:
             number = round_number(float(num_bytes) / unit.binary.divider, keep_width=keep_width)
             return pluralize(number, unit.binary.symbol, unit.binary.symbol)
-        elif num_bytes >= unit.decimal.divider and not binary:
+        elif abs(num_bytes) >= unit.decimal.divider and not binary:
             number = round_number(float(num_bytes) / unit.decimal.divider, keep_width=keep_width)
             return pluralize(number, unit.decimal.symbol, unit.decimal.symbol)
     return pluralize(num_bytes, 'byte')
@@ -285,7 +285,7 @@ def format_length(num_metres, keep_width=False):
     '4 mm'
     """
     for unit in reversed(length_size_units):
-        if num_metres >= unit['divider']:
+        if abs(num_metres) >= unit['divider']:
             number = round_number(float(num_metres) / unit['divider'], keep_width=keep_width)
             return pluralize(number, unit['singular'], unit['plural'])
     return pluralize(num_metres, 'metre')
@@ -429,6 +429,9 @@ def format_timespan(num_seconds, detailed=False, max_units=3):
     '1 year, 2 days and 3 hours'
     """
     num_seconds = coerce_seconds(num_seconds)
+    if num_seconds < 0:
+        return '-' + format_timespan(-num_seconds, detailed=detailed,
+                                      max_units=max_units)
     if num_seconds < 60 and not detailed:
         # Fast path.
         return pluralize(round_number(num_seconds), 'second')
