@@ -533,6 +533,13 @@ class HumanFriendlyTestCase(TestCase):
         self.assertEqual(1000 ** 8, parse_size('1 YB'))
         self.assertEqual(1000 ** 3 * 1.5, parse_size('1.5 GB'))
         self.assertEqual(1024 ** 8 * 1.5, parse_size('1.5 YiB'))
+        # Binary units spelled out with "byte" instead of the trailing "B"
+        # of the symbol are unambiguous as well (issue 26).
+        self.assertEqual(1024 * 10, parse_size('10 KiByte'))
+        self.assertEqual(1024 ** 2 * 10, parse_size('10 MiB'))
+        self.assertEqual(1024 ** 2 * 10, parse_size('10 MiByte'))
+        self.assertEqual(1024 ** 2 * 10, parse_size('10 MiBytes'))
+        self.assertEqual(1024 ** 3, parse_size('1 GiByte'))
         with self.assertRaises(InvalidSize):
             parse_size('1q')
         with self.assertRaises(InvalidSize):
