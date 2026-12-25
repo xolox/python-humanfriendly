@@ -246,7 +246,8 @@ def parse_size(size, binary=False):
                 # First we check for unambiguous symbols (KiB, MiB, GiB, etc)
                 # and names (kibibyte, mebibyte, gibibyte, etc) because their
                 # handling is always the same.
-                if normalized_unit in (unit.binary.symbol.lower(), unit.binary.name.lower()):
+                if normalized_unit in (unit.binary.symbol.lower(), unit.binary.name.lower(),
+                                       unit.binary.symbol.lower()[:-1] + 'byte'):
                     return int(tokens[0] * unit.binary.divider)
                 # Now we will deal with ambiguous prefixes (K, M, G, etc),
                 # symbols (KB, MB, GB, etc) and names (kilobyte, megabyte,
