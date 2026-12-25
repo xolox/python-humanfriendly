@@ -1400,6 +1400,12 @@ class HumanFriendlyTestCase(TestCase):
             assert proxy.concatenate == concatenate
         assert fake_fn.was_called
 
+    def test_cursor_code_aliases(self):
+        """Test that the cursor code aliases refer to the correct ANSI escape sequences."""
+        from humanfriendly import hide_cursor_code, show_cursor_code
+        assert hide_cursor_code == ANSI_HIDE_CURSOR
+        assert show_cursor_code == ANSI_SHOW_CURSOR
+
     def test_alias_proxy_sphinx_compensation(self):
         """Test that the DeprecationProxy class emits deprecation warnings."""
         with PatchedItem(sys.modules, 'sphinx', types.ModuleType('sphinx')):

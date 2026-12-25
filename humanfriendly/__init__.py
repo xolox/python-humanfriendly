@@ -832,7 +832,7 @@ define_aliases(
     AutomaticSpinner='humanfriendly.terminal.spinners.AutomaticSpinner',
     Spinner='humanfriendly.terminal.spinners.Spinner',
     erase_line_code='humanfriendly.terminal.ANSI_ERASE_LINE',
-    hide_cursor_code='humanfriendly.terminal.ANSI_SHOW_CURSOR',
+    hide_cursor_code='humanfriendly.terminal.ANSI_HIDE_CURSOR',
     minimum_spinner_interval='humanfriendly.terminal.spinners.MINIMUM_INTERVAL',
-    show_cursor_code='humanfriendly.terminal.ANSI_HIDE_CURSOR',
+    show_cursor_code='humanfriendly.terminal.ANSI_SHOW_CURSOR',
 )
