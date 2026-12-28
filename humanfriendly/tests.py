@@ -986,6 +986,18 @@ class HumanFriendlyTestCase(TestCase):
         with self.assertRaises(ValueError):
             ansi_style(color='unknown')
 
+    def test_ansi_strip(self):
+        """Test :func:`humanfriendly.terminal.ansi_strip()`."""
+        # SGR (color/style) sequences are stripped.
+        assert ansi_strip('\x1b[31mred\x1b[0m') == 'red'
+        # Non-SGR CSI sequences are stripped without removing the plain
+        # text that follows them (regression test: the old pattern matched
+        # up to the next 'm' in the text).
+        assert ansi_strip('\x1b[Khello m world') == 'hello m world'
+        assert ansi_strip('\x1b[2Jhello') == 'hello'
+        assert ansi_strip('\x1b[?25lhello\x1b[?25h') == 'hello'
+        assert ansi_width('\x1b[Khello m world') == len('hello m world')
+
     def test_ansi_width(self):
         """Test :func:`humanfriendly.terminal.ansi_width()`."""
         text = "Whatever"
