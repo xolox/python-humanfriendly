@@ -156,7 +156,10 @@ def ansi_strip(text, readline_hints=True):
                            used to remove `readline hints`_ from the string.
     :returns: The text without ANSI escape sequences (a string).
     """
-    pattern = '%s.*?%s' % (re.escape(ANSI_CSI), re.escape(ANSI_SGR))
+    # Match a complete CSI sequence: parameter bytes, intermediate bytes
+    # and a final byte. Matching up to the next 'm' instead would remove
+    # plain text following non-SGR sequences such as '\x1b[K' (erase line).
+    pattern = r'%s[0-?]*[ -/]*[@-~]' % re.escape(ANSI_CSI)
     text = re.sub(pattern, '', text)
     if readline_hints:
         text = readline_strip(text)
