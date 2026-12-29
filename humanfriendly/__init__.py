@@ -399,7 +399,7 @@ def round_number(count, keep_width=False):
     return text
 
 
-def format_timespan(num_seconds, detailed=False, max_units=3):
+def format_timespan(num_seconds, detailed=False, max_units=3, compact=False):
     """
     Format a timespan in seconds as a human readable string.
 
@@ -409,6 +409,8 @@ def format_timespan(num_seconds, detailed=False, max_units=3):
                      (defaults to :data:`False`).
     :param max_units: The maximum number of units to show in the formatted time
                       span (an integer, defaults to three).
+    :param compact: Use adjacent unit abbreviations and omit fractions of a
+                    second unless `detailed` is enabled (defaults to :data:`False`).
     :returns: The formatted timespan as a string.
     :raise: See :func:`coerce_seconds()`.
 
@@ -427,15 +429,22 @@ def format_timespan(num_seconds, detailed=False, max_units=3):
     >>> week = day * 7
     >>> format_timespan(week * 52 + day * 2 + hour * 3)
     '1 year, 2 days and 3 hours'
+    >>> format_timespan(5123.12, compact=True)
+    '1h25m23s'
+    >>> format_timespan(1.5, detailed=True, compact=True)
+    '1s500ms'
     """
     num_seconds = coerce_seconds(num_seconds)
-    if num_seconds < 60 and not detailed:
+    if num_seconds < 60 and not detailed and not compact:
         # Fast path.
         return pluralize(round_number(num_seconds), 'second')
     else:
         # Slow path.
         result = []
         num_seconds = decimal.Decimal(str(num_seconds))
+        if compact:
+            sign = '-' if num_seconds < 0 else ''
+            num_seconds = abs(num_seconds)
         relevant_units = list(reversed(time_units[0 if detailed else 3:]))
         for unit in relevant_units:
             # Extract the unit count from the remaining time.
@@ -443,24 +452,24 @@ def format_timespan(num_seconds, detailed=False, max_units=3):
             count = num_seconds / divider
             num_seconds %= divider
             # Round the unit count appropriately.
-            if unit != relevant_units[-1]:
-                # Integer rounding for all but the smallest unit.
+            if unit != relevant_units[-1] or (compact and not detailed):
+                # Compact output stops at whole seconds unless detailed.
                 count = int(count)
             else:
                 # Floating point rounding for the smallest unit.
                 count = round_number(count)
             # Only include relevant units in the result.
             if count not in (0, '0'):
-                result.append(pluralize(count, unit['singular'], unit['plural']))
-        if len(result) == 1:
-            # A single count/unit combination.
-            return result[0]
-        else:
-            if not detailed:
-                # Remove `insignificant' data from the formatted timespan.
-                result = result[:max_units]
-            # Format the timespan in a readable way.
-            return concatenate(result)
+                if compact:
+                    result.append('%s%s' % (count, unit['abbreviations'][0]))
+                else:
+                    result.append(pluralize(count, unit['singular'], unit['plural']))
+        if not detailed and len(result) > 1:
+            # Remove `insignificant' data from the formatted timespan.
+            result = result[:max_units]
+        if compact:
+            return sign + ''.join(result) if result else '0s'
+        return concatenate(result)
 
 
 def parse_timespan(timespan):
