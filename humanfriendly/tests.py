@@ -455,6 +455,20 @@ class HumanFriendlyTestCase(TestCase):
         then = now - datetime.timedelta(hours=23)
         assert '23 hours' == format_timespan(now - then)
 
+    def test_format_timespan_compact(self):
+        """Test compact unit names and precision."""
+        span = datetime.timedelta(hours=1, minutes=25, seconds=23.12)
+        assert '1h25m23s' == format_timespan(span, compact=True)
+        assert '1h25m' == format_timespan(span, max_units=2, compact=True)
+        assert '1h23s' == format_timespan(3623, compact=True)
+        assert '-1m1s' == format_timespan(-61, compact=True)
+        assert '23s' == format_timespan(23.12, compact=True)
+        assert '0s' == format_timespan(0.5, compact=True)
+        assert '0s' == format_timespan(0, compact=True)
+        assert '0s' == format_timespan(0, detailed=True, compact=True)
+        assert '1m1s100ms' == format_timespan(61.1, detailed=True, compact=True)
+        assert '1us50ns' == format_timespan(0.00000105, detailed=True, compact=True)
+
     def test_parse_timespan(self):
         """Test :func:`humanfriendly.parse_timespan()`."""
         self.assertEqual(0, parse_timespan('0'))
