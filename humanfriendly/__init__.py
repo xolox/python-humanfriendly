@@ -92,16 +92,24 @@ def coerce_boolean(value):
     """
     Coerce any value to a boolean.
 
-    :param value: Any Python value. If the value is a string:
+    :param value: Any Python value. For strings, matching ignores
+                  case and surrounding whitespace.
 
                   - The strings '1', 'yes', 'true' and 'on' are coerced to :data:`True`.
-                  - The strings '0', 'no', 'false' and 'off' are coerced to :data:`False`.
+                  - The strings '0', 'no', 'false', 'off' and the empty string
+                    are coerced to :data:`False`.
                   - Other strings raise an exception.
 
                   Other Python values are coerced using :class:`bool`.
     :returns: A proper boolean value.
     :raises: :exc:`exceptions.ValueError` when the value is a string but
              cannot be coerced with certainty.
+
+    >>> from humanfriendly import coerce_boolean
+    >>> coerce_boolean('  YeS  ')
+    True
+    >>> coerce_boolean('   ')
+    False
     """
     if is_string(value):
         normalized = value.strip().lower()
